@@ -49,6 +49,7 @@ M.extras = {
   xfceterm         = { ext = "theme", url = "https://docs.xfce.org/apps/terminal/advanced", label = "Xfce Terminal" },
   xresources       = { ext = "Xresources", url = "https://wiki.archlinux.org/title/X_resources", label = "Xresources" },
   yazi             = { ext = "toml", url = "https://github.com/sxyazi/yazi", label = "Yazi" },
+  zaly             = { ext = "json", url = "https://github.com/folke/zaly", label = "Zaly" },
   vim              = { ext = "vim", url = "https://vimhelp.org/", label = "Vim", subdir = "colors" },
   vimium           = { ext = "css", url = "https://vimium.github.io/", label = "Vimium" },
   vivaldi          = { ext = "json", url = "https://vivaldi.com", label = "Vivaldi" },
@@ -150,36 +151,45 @@ function M.readme()
   return table.concat(lines, "\n")
 end
 
-function M.setup()
+---@param names string[]?
+function M.setup(names)
   local root = vim.uv.cwd()
   require("tokyonight-merino").setup({ cache = false, plugins = { all = true, auto = false } })
+  local all = not names or #names == 0
+  ---@type string[]
+  local selected = all and vim.tbl_keys(M.extras) or names
+  table.sort(selected)
   local files = {}
   for _, background in ipairs({ "dark", "light" }) do
     vim.o.background = background
     local colors, opts = require("tokyonight-merino.colors").setup()
     local groups = require("tokyonight-merino.groups").setup(colors, opts)
-    for name in pairs(M.extras) do
+    for _, name in ipairs(selected) do
       files[M.filename(name, background)] = M.generate(name, background, colors, groups, opts)
     end
   end
-  files["vim/colors/tokyonight-merino.vim"] = M.vim_loader
-  files["README.md"] = M.readme()
+  if all then
+    files["vim/colors/tokyonight-merino.vim"] = M.vim_loader
+    files["README.md"] = M.readme()
+  end
 
-  local names = vim.tbl_keys(files)
-  table.sort(names)
-  for _, name in ipairs(names) do
+  local file_names = vim.tbl_keys(files)
+  table.sort(file_names)
+  for _, name in ipairs(file_names) do
     Util.write(root .. "/extras/" .. name, files[name])
   end
-  -- Remove obsolete generated variants, leaving READMEs and tools alone.
-  for _, path in ipairs(vim.fn.globpath(root .. "/extras", "**/tokyonight-merino*", true, true)) do
-    local name = path:sub(#root + #"/extras/" + 1)
-    if vim.fn.isdirectory(path) == 0 and not path:match("%.zip$") and not files[name] then
-      assert((vim.uv or vim.loop).fs_unlink(path))
+  if all then
+    -- Remove obsolete generated variants, leaving READMEs and tools alone.
+    for _, path in ipairs(vim.fn.globpath(root .. "/extras", "**/tokyonight-merino*", true, true)) do
+      local name = path:sub(#root + #"/extras/" + 1)
+      if vim.fn.isdirectory(path) == 0 and not path:match("%.zip$") and not files[name] then
+        assert((vim.uv or vim.loop).fs_unlink(path))
+      end
     end
   end
-  print("Generated " .. #names .. " files for " .. vim.tbl_count(M.extras) .. " formats.")
+  print("Generated " .. #file_names .. " files for " .. #selected .. " formats.")
 end
 
-M.setup()
+M.setup(arg)
 
 return M

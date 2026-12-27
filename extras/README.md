@@ -58,6 +58,7 @@ Some are complete theme files; others are snippets to merge into an existing con
 | [Xfce Terminal](https://docs.xfce.org/apps/terminal/advanced) | [dark](xfceterm/tokyonight-merino-dark.theme) | [light](xfceterm/tokyonight-merino-light.theme) |
 | [Xresources](https://wiki.archlinux.org/title/X_resources) | [dark](xresources/tokyonight-merino-dark.Xresources) | [light](xresources/tokyonight-merino-light.Xresources) |
 | [Yazi](https://github.com/sxyazi/yazi) | [dark](yazi/tokyonight-merino-dark.toml) | [light](yazi/tokyonight-merino-light.toml) |
+| [Zaly](https://github.com/folke/zaly) | [dark](zaly/tokyonight-merino-dark.json) | [light](zaly/tokyonight-merino-light.json) |
 | [Zathura](https://pwmt.org/projects/zathura/) | [dark](zathura/tokyonight-merino-dark.zathurarc) | [light](zathura/tokyonight-merino-light.zathurarc) |
 | [Zellij](https://zellij.dev/) | [dark](zellij/tokyonight-merino-dark.kdl) | [light](zellij/tokyonight-merino-light.kdl) |
 
@@ -81,4 +82,4 @@ It reads the same Lua palette and highlights as Neovim, using the theme defaults
 and updates every light and dark export. Run it from the repository root;
 it uses the upstream lazy.nvim bootstrap with dependencies under `.tests/`.
 The Update extras workflow also regenerates these files after changes land on
-`main`, opening or updating a PR when exports change. See the root README for setup.
+`main`, opening or updating a PR when exports change.

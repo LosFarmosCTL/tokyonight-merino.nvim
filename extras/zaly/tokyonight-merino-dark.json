@@ -1,0 +1,163 @@
+{
+  "$schema": "https://zaly.dev/schemas/theme.schema.json",
+  "accent": "#e98a4a",
+  "bg": "#0d1117",
+  "border": "#424549",
+  "borderTitle": {
+    "bold": true,
+    "fg": "#424549"
+  },
+  "code": {
+    "bg": "#0a0e12-1"
+  },
+  "comment": {
+    "fg": "#82878c",
+    "italic": true
+  },
+  "delim": {
+    "fg": "#79c0ff"
+  },
+  "diffAdd": {
+    "bg": "#243235"
+  },
+  "diffContext": {
+    "bg": "#121a25"
+  },
+  "diffDel": {
+    "bg": "#392427"
+  },
+  "divider": "#424549",
+  "error": "#ff7b72",
+  "fg": "#e6edf3",
+  "gutter": "#2e3135",
+  "highlight": {
+    "bg": "#1a1e24",
+    "fg": "#e6edf3"
+  },
+  "id": "tokyonight-merino-dark",
+  "info": "#58a6ff",
+  "mdCode": {
+    "bg": "#6e7681",
+    "fg": "#58a6ff"
+  },
+  "mdCodeBlock": {
+    "bg": "#0a0e12-1",
+    "fg": "#e6edf3"
+  },
+  "mdHeading": {
+    "bg": "#15202e",
+    "bold": true,
+    "fg": "#58a6ff"
+  },
+  "mdHeading1": {
+    "bg": "#15202e",
+    "bold": true,
+    "fg": "#58a6ff"
+  },
+  "mdHeading2": {
+    "bg": "#211f18",
+    "bold": true,
+    "fg": "#d29922"
+  },
+  "mdHeading3": {
+    "bg": "#1c2223",
+    "bold": true,
+    "fg": "#a3bd8d"
+  },
+  "mdHeading4": {
+    "bg": "#112329",
+    "bold": true,
+    "fg": "#39c5cf"
+  },
+  "mdHeading5": {
+    "bg": "#21202e",
+    "bold": true,
+    "fg": "#d2a8ff"
+  },
+  "mdHeading6": {
+    "bg": "#1f1d2e",
+    "bold": true,
+    "fg": "#bc8cff"
+  },
+  "mdHr": {
+    "bold": true,
+    "fg": "#e98a4a"
+  },
+  "mdLink": {
+    "fg": "#39c5cf",
+    "underline": true
+  },
+  "mdListBullet": {
+    "fg": "#e98a4a"
+  },
+  "mdListChecked": {
+    "fg": "#80b7ad"
+  },
+  "mdListUnchecked": {
+    "fg": "#58a6ff"
+  },
+  "mdQuote": {
+    "fg": "#82878c",
+    "italic": false
+  },
+  "mdTable": "#e98a4a",
+  "mdTag": {
+    "fg": "#ff7b72"
+  },
+  "mdTagDelimiter": {
+    "fg": "#39c5cf"
+  },
+  "muted": "#666a6f",
+  "name": "TokyoNight Merino Dark",
+  "overlay": {
+    "bg": "#0a0e12",
+    "fg": "#e6edf3"
+  },
+  "primary": "#58a6ff",
+  "quiet": {
+    "dim": true,
+    "fg": "#666a6f",
+    "italic": true
+  },
+  "selection": {
+    "bg": "#383d43"
+  },
+  "shiki": "tokyo-night",
+  "success": "#39c5cf",
+  "syntaxBoolean": {
+    "fg": "#39c5cf"
+  },
+  "syntaxBracket": {
+    "fg": "#82878c"
+  },
+  "syntaxConstant": {
+    "fg": "#bc8cff"
+  },
+  "syntaxDelimiter": {
+    "fg": "#79c0ff"
+  },
+  "syntaxField": {
+    "fg": "#58a6ff"
+  },
+  "syntaxFunction": {
+    "fg": "#58a6ff"
+  },
+  "syntaxNumber": {
+    "fg": "#e98a4a"
+  },
+  "syntaxSpecial": {
+    "fg": "#39c5cf"
+  },
+  "syntaxString": {
+    "fg": "#a3bd8d"
+  },
+  "title": {
+    "bold": true,
+    "fg": "#58a6ff"
+  },
+  "ui": {
+    "bg": "#0a0e12",
+    "fg": "#e6edf3"
+  },
+  "warn": "#d29922"
+}
